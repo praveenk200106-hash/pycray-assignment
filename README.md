@@ -1,5 +1,8 @@
 # ℹ️ Project Notes & Setup Instructions
 
+<img width="1643" height="1059" alt="image" src="https://github.com/user-attachments/assets/3d0a562e-85ea-4993-8316-6aae13a9acbf" />
+
+
 > This assignment is based on the **Next-Forge** boilerplate.  
 > Since the requirement only involves the **main application** (`apps/app`), I’ve removed / disabled all additional tooling, pages and services that are not required for this assignment.  
 > Below is a clear summary of what was adjusted and how to run the project locally.
