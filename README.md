@@ -1,7 +1,7 @@
 # ℹ️ Project Notes & Setup Instructions
 
 > This assignment is based on the **Next-Forge** boilerplate.  
-> Since the requirements only involve the main application and landing page (`apps/app` + `apps/web`), I’ve removed / disabled the tooling and services that are not required for this assignment.  
+> Since the requirement only involves the **main application** (`apps/app`), I’ve removed / disabled all additional tooling, pages and services that are not required for this assignment.  
 > Below is a clear summary of what was adjusted and how to run the project locally.
 
 ---
@@ -12,6 +12,7 @@
 |------|--------|------------------------------------------------------------------|
 | `apps/docs` (Mintlify) | **Disabled** | No documentation required |
 | `apps/api` (Stripe / API) | **Disabled** | Stripe listener and server API not part of scope |
+| `apps/web` (Landing site) | **Disabled** | Not required for this assignment |
 | Liveblocks Realtime Auth | **Removed** | Replaced with static `Response.json()` (not required) |
 | `/app/(authenticated)/search/page.tsx` | **Renamed → `page.tsx.bak`** | Page not part of scope (prevents Next.js route validation) |
 | Sentry integration | **Disabled** | Error monitoring not needed |
@@ -30,25 +31,18 @@ Run everything from the **repo root** (`my-app/`):
 pnpm install
 ```
 
-### Run both apps locally
+### Run the app locally
 
 ```bash
-pnpm turbo run dev --filter=app --filter=web
+pnpm turbo run dev --filter=app
 ```
 
-| Workspace | URL |
-|----------|---------------------------|
-| `app`    | http://localhost:3000     |
-| `web`    | http://localhost:3001     |
+> App will run at: **http://localhost:3000**
 
-### Build a single workspace
+### Build the app
 
 ```bash
-# Build app
 pnpm turbo run build --filter=app
-
-# Build web
-pnpm turbo run build --filter=web
 ```
 
 > *(You can add `--no-cache --ignore-scripts` if you want to skip tests in local build.)*
@@ -57,28 +51,23 @@ pnpm turbo run build --filter=web
 
 ## 🚀 Vercel Deployment Setup
 
-This project is deployed as **two separate Vercel projects**:
-
-| Vercel Project | Root Directory | Build Command | Output Directory |
-|----------------|----------------|------------------------------|------------------|
-| `app`          | `apps/app`     | `pnpm turbo run build`       | `.next`           |
-| `web`          | `apps/web`     | `pnpm turbo run build`       | `.next`           |
-
-⚠️ The `--filter` flag is **not required in Vercel** because the **Root Directory is already scoped** to a single workspace.
+| Setting | Value |
+|--------|---------------------------|
+| **Root Directory** | `apps/app` |
+| **Build Command** | `pnpm turbo run build` |
+| **Output Directory** | `.next` |
 
 ### Required Environment Variables (Vercel)
 
-| Project | Name | Value |
-|--------|--------------------------|-----------------------------------------|
-| `app`  | NEXT_PUBLIC_APP_URL      | URL of the deployed App project         |
-| `app`  | NEXT_PUBLIC_WEB_URL      | URL of the deployed Web project         |
-| `web`  | –                         | _None required at the moment_           |
+| Name | Value |
+|--------------------------|------------------------------|
+| NEXT_PUBLIC_APP_URL      | URL of the deployed App project |
 
 ---
 
 ## ✅ Ready for Review
 
-Only the **main application (`apps/app`)** and the **landing site (`apps/web`)** are in scope for this assignment.  
-All other features from the base starter have been **cleanly disabled**, and the app builds and runs successfully **locally** and on **Vercel**.
+Only the **main application (`apps/app`)** is in scope for this assignment.  
+All other features from the base starter have been **cleanly removed or disabled**, and the app builds and runs successfully **locally** and on **Vercel**.
 
 If needed, any of the optional services (Sentry, Clerk, Mintlify, Liveblocks, Stripe, etc.) can be re-enabled easily.
