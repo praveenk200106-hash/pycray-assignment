@@ -16,7 +16,7 @@
 | Liveblocks Realtime Auth | **Removed** | Replaced with static `Response.json()` (not required) |
 | `/app/(authenticated)/search/page.tsx` | **Renamed → `page.tsx.bak`** | Page not part of scope (prevents Next.js route validation) |
 | Sentry integration | **Disabled** | Error monitoring not needed |
-| Clerk / Basehub Env Vars | **Commented** | Authentication not part of the assignment |
+| Clerk  | **Implemented** | Google authentication has been set up using Clerk |
 | Vitest `NODE_ENV` syntax | **Fixed** | Replaced with `cross-env` for Windows compatibility |
 
 ---
