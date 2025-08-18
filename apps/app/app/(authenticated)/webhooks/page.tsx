@@ -1,4 +1,4 @@
-import { webhooks } from '@repo/webhooks';
+// import { webhooks } from '@repo/webhooks';
 import { notFound } from 'next/navigation';
 
 export const metadata = {
@@ -7,17 +7,17 @@ export const metadata = {
 };
 
 const WebhooksPage = async () => {
-  const response = await webhooks.getAppPortal();
+  // const response = await webhooks.getAppPortal();
 
-  if (!response?.url) {
-    notFound();
-  }
+  // if (!response?.url) {
+  //   notFound();
+  // }
 
   return (
     <div className="h-full w-full overflow-hidden">
       <iframe
         title="Webhooks"
-        src={response.url}
+        // src={response.url}
         className="h-full w-full border-none"
         allow="clipboard-write"
         loading="lazy"

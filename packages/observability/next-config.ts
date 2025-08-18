@@ -3,8 +3,8 @@ import { withSentryConfig } from '@sentry/nextjs';
 import { keys } from './keys';
 
 export const sentryConfig: Parameters<typeof withSentryConfig>[1] = {
-  org: keys().SENTRY_ORG,
-  project: keys().SENTRY_PROJECT,
+  // org: keys().SENTRY_ORG,
+  // project: keys().SENTRY_PROJECT,
 
   // Only print logs for uploading source maps in CI
   silent: !process.env.CI,

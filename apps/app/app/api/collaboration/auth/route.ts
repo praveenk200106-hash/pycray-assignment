@@ -30,7 +30,7 @@ export const POST = async () => {
   }
 
   // return authenticate({
-  return {
+  return Response.json({
     userId: user.id,
     orgId,
     userInfo: {
@@ -39,5 +39,5 @@ export const POST = async () => {
       avatar: user.imageUrl ?? undefined,
       color: COLORS[Math.floor(Math.random() * COLORS.length)],
     },
-  };
+  });
 };
